@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "1005372731712",
+    "project_id": "room06-ask-jimmy",
+    "storage_bucket": "room06-ask-jimmy.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1005372731712:android:b5b91ace1e6732a5e60aa5",
+        "android_client_info": {
+          "package_name": "com.example.ask_jimmy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1005372731712-dvfcqlvongrog9nuu6pqf7el1rq1c0qb.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.ask_jimmy",
+            "certificate_hash": "01e17e07c2d63fa6a3efeef434552ed14fae3253"
+          }
+        },
+        {
+          "client_id": "1005372731712-6jg9il9ed1jcd5d6dhg17ojeq5cfqb6r.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDHQxRjh2ukLO_0SMH6ZBD-IrPUuzPGG5s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1005372731712-6jg9il9ed1jcd5d6dhg17ojeq5cfqb6r.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1005372731712-m48c6sv0qaovit07rdslcj68t6i2tb3v.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.askJimmy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
