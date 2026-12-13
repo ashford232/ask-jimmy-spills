@@ -1,6 +1,7 @@
 import 'package:ask_jimmy/app/auth/logic/user_model.dart';
 import 'package:ask_jimmy/app/features/activity/logic/activity_service.dart';
 import 'package:ask_jimmy/app/features/activity/logic/models/activity_model.dart';
+import 'package:ask_jimmy/app/features/spills/logic/models/spill_algorithm_model.dart';
 import 'package:ask_jimmy/app/features/spills/logic/models/spill_like_model.dart';
 import 'package:ask_jimmy/app/features/spills/logic/models/spill_model.dart';
 import 'package:ask_jimmy/app/features/spills/logic/models/spill_pagination_model.dart';
@@ -57,6 +58,15 @@ class SpillService {
 
   DocumentReference reportRef(String id) {
     return firestore.collection("reports").doc(id);
+  }
+
+  DocumentReference algorithmRef(String userId) {
+    return firestore
+        .collection("users")
+        .doc(userId)
+        .collection("algorithm")
+        
+        .doc(userId);
   }
 
   // create
@@ -428,7 +438,14 @@ class SpillService {
     );
   }
 
-  // feed algorithm
+  Future<SpillAlgorithmModel?> getUserAlgorithm(String uid) async {
+    final ref = algorithmRef(uid);
+    final doc = await ref.get();
+    if (!doc.exists || doc.data() == null) {
+      return null;
+    }
+    return SpillAlgorithmModel.fromMap(doc.data()! as Map<String, dynamic>);
+  }
 }
 
 enum SpillResult { success, notFound, alreadyExists, failure }
