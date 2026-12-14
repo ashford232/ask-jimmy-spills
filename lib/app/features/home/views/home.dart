@@ -1,5 +1,5 @@
 import 'package:ask_jimmy/app/auth/logic/user_model.dart';
-import 'package:ask_jimmy/app/features/spills/views/add_spills.dart';
+import 'package:ask_jimmy/app/features/spills/views/new_spills.dart';
 import 'package:ask_jimmy/app/features/spills/views/spills.dart';
 import 'package:ask_jimmy/app/features/activity/views/activity.dart';
 import 'package:ask_jimmy/app/features/profile/views/profile.dart';
@@ -7,6 +7,7 @@ import 'package:ask_jimmy/app/features/status/views/status.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hugeicons_pro/hugeicons.dart';
+import 'package:lite_router/lite_router.dart';
 
 class Home extends ConsumerStatefulWidget {
   final UserModel user;
@@ -19,25 +20,27 @@ class Home extends ConsumerStatefulWidget {
 class _HomeState extends ConsumerState<Home> {
   int currentIndex = 0;
 
-  late final List<Widget> _items = [
-    Spills(),
-    Status(),
-    AddSpills(),
-    Activity(),
-    Profile(),
-  ];
+  List<Widget> _items() {
+    final u = widget.user;
+    return [
+      Spills(),
+      Status(),
+      NewSpills(user: u),
+      Activity(),
+      Profile(user: u),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
-
     final indicatorAlignment = Alignment(
-      -1.0 + (currentIndex * (2.0 / (_items.length - 1))),
+      -1.0 + (currentIndex * (2.0 / (_items().length - 1))),
       0.0,
     );
 
     return Scaffold(
-      body: IndexedStack(index: currentIndex, children: _items),
+      body: IndexedStack(index: currentIndex, children: _items()),
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 8, 10, 12),
@@ -55,7 +58,7 @@ class _HomeState extends ConsumerState<Home> {
                   curve: Curves.easeOutCubic,
                   alignment: indicatorAlignment,
                   child: FractionallySizedBox(
-                    widthFactor: 1 / _items.length,
+                    widthFactor: 1 / _items().length,
                     heightFactor: 1.0,
                     child: Container(
                       decoration: BoxDecoration(
@@ -121,6 +124,10 @@ class _HomeState extends ConsumerState<Home> {
         behavior: HitTestBehavior.opaque,
         onTap: () {
           if (index == 2) {
+            context.push(
+              NewSpills(user: widget.user),
+              transition: LiteTransition.slideUp,
+            );
             return;
           }
           if (currentIndex != index) {

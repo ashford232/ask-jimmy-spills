@@ -2,10 +2,10 @@ import 'dart:math';
 
 import 'package:ask_jimmy/app/features/spills/logic/models/spill_model.dart';
 import 'package:ask_jimmy/app/features/spills/logic/models/spill_pagination_model.dart';
-import 'package:ask_jimmy/app/features/spills/logic/spill_service.dart';
+import 'package:ask_jimmy/app/features/spills/logic/spill_action_service.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-class FeedAlgorithm extends SpillService {
+class FeedAlgorithm extends SpillActionService {
   FeedAlgorithm({
     required super.auth,
     required super.firestore,

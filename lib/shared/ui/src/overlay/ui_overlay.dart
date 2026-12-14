@@ -17,7 +17,7 @@ class UIOverlay {
     String? actionLabel,
     VoidCallback? onAction,
     Widget? leading,
-    Duration duration = const Duration(seconds: 10),
+    Duration duration = const Duration(seconds: 4),
   }) {
     final overlay = router.navigatorKey.currentState?.overlay;
     if (overlay == null) {
@@ -124,88 +124,98 @@ class _AppOverlayState extends State<_AppOverlay> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
+    final keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
 
     return Positioned(
-      bottom: 20,
+      bottom: keyboardHeight + 20,
       right: 12,
       left: 12,
       child: SafeArea(
         child: Material(
           color: Colors.transparent,
-          child: AnimatedSlide(
-            offset: _visible ? Offset.zero : const Offset(0.08, 0),
-            duration: const Duration(milliseconds: 220),
-            curve: Curves.easeOutCubic,
-            child: AnimatedOpacity(
-              opacity: _visible ? 1 : 0,
-              duration: const Duration(milliseconds: 180),
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 380, minWidth: 300),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: colors.surface,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: colors.onSurface.withValues(alpha: 0.05),
-                      width: 1.75,
-                    ),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: _hide,
+            child: AnimatedSlide(
+              offset: _visible ? Offset.zero : const Offset(0.08, 0),
+              duration: const Duration(milliseconds: 220),
+              curve: Curves.easeOutCubic,
+              child: AnimatedOpacity(
+                opacity: _visible ? 1 : 0,
+                duration: const Duration(milliseconds: 180),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(
+                    maxWidth: 380,
+                    minWidth: 300,
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            if (widget.additionalWidget != null) ...[
-                              widget.additionalWidget!,
-                              const SizedBox(width: 10),
-                            ] else
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      widget.title,
-                                      style: theme.textTheme.titleSmall
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w700,
-                                          ),
-                                    ),
-                                    if (widget.message != null) ...[
-                                      const SizedBox(height: 5),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: colors.onSurface.withValues(alpha: 0.8),
+                      borderRadius: BorderRadius.circular(12),
+                      border: Border.all(
+                        color: colors.onSurface.withValues(alpha: 0.05),
+                        width: 1.75,
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              if (widget.additionalWidget != null) ...[
+                                widget.additionalWidget!,
+                                const SizedBox(width: 10),
+                              ] else
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
                                       Text(
-                                        widget.message!,
-                                        style: theme.textTheme.bodyMedium
+                                        widget.title,
+                                        style: theme.textTheme.titleSmall
                                             ?.copyWith(
-                                              color: colors.onSurfaceVariant,
-                                              height: 1.4,
+                                              color: colors.surface,
+                                              fontWeight: FontWeight.w700,
                                             ),
                                       ),
+                                      if (widget.message != null) ...[
+                                        const SizedBox(height: 5),
+                                        Text(
+                                          widget.message!,
+                                          style: theme.textTheme.bodyMedium
+                                              ?.copyWith(
+                                                color: colors.onSurfaceVariant,
+                                                height: 1.4,
+                                              ),
+                                        ),
+                                      ],
                                     ],
-                                  ],
+                                  ),
                                 ),
-                              ),
-                          ],
-                        ),
-                        if (widget.actionLabel != null) ...[
-                          const SizedBox(height: 14),
-                          Align(
-                            alignment: Alignment.centerRight,
-                            child: FilledButton.tonal(
-                              onPressed: widget.onAction == null
-                                  ? null
-                                  : () {
-                                      _hide();
-                                      widget.onAction!();
-                                    },
-                              child: Text(widget.actionLabel!),
-                            ),
+                            ],
                           ),
+                          if (widget.actionLabel != null) ...[
+                            const SizedBox(height: 14),
+                            Align(
+                              alignment: Alignment.centerRight,
+                              child: FilledButton.tonal(
+                                onPressed: widget.onAction == null
+                                    ? null
+                                    : () {
+                                        _hide();
+                                        widget.onAction!();
+                                      },
+                                child: Text(widget.actionLabel!),
+                              ),
+                            ),
+                          ],
                         ],
-                      ],
+                      ),
                     ),
                   ),
                 ),

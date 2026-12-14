@@ -5,12 +5,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 class SpillModel {
   final String id;
   final String uid;
+  final String username;
+  final String avatar;
   final String content;
   final String? parentId;
-  final int likeCount;
-  final int replyCount;
-  final int favoriteCount;
   final bool isTrashed;
+  final List<String> likes;
+  final List<String> replies;
+  final List<String> favorites;
   final Timestamp createdAt;
   final Timestamp updatedAt;
 
@@ -18,23 +20,30 @@ class SpillModel {
     required this.id,
     required this.uid,
     required this.content,
+    required this.username,
+    required this.avatar,
     required this.parentId,
-    required this.likeCount,
-    required this.replyCount,
-    required this.favoriteCount,
     required this.isTrashed,
     required this.createdAt,
     required this.updatedAt,
+    required this.likes,
+    required this.replies,
+    required this.favorites,
   });
 
+  int get likeCount => likes.length;
+  int get replyCount => replies.length;
+  int get favoriteCount => favorites.length;
   SpillModel copyWith({
     String? id,
     String? uid,
+    String? username,
+    String? avatar,
     String? content,
     String? parentId,
-    int? likeCount,
-    int? replyCount,
-    int? favoriteCount,
+    List<String>? favorites,
+    List<String>? likes,
+    List<String>? replies,
     bool? isTrashed,
     Timestamp? createdAt,
     Timestamp? updatedAt,
@@ -42,12 +51,14 @@ class SpillModel {
     return SpillModel(
       id: id ?? this.id,
       uid: uid ?? this.uid,
+      username: username ?? this.username,
+      avatar: avatar ?? this.avatar,
       content: content ?? this.content,
       parentId: parentId ?? this.parentId,
-      likeCount: likeCount ?? this.likeCount,
       isTrashed: isTrashed ?? this.isTrashed,
-      replyCount: replyCount ?? this.replyCount,
-      favoriteCount: favoriteCount ?? this.favoriteCount,
+      favorites: favorites ?? this.favorites,
+      likes: likes ?? this.likes,
+      replies: replies ?? this.replies,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
@@ -57,11 +68,10 @@ class SpillModel {
     return <String, dynamic>{
       'id': id,
       'uid': uid,
+      'username': username,
+      'avatar': avatar,
       'content': content,
       'parentId': parentId,
-      'likeCount': likeCount,
-      'replyCount': replyCount,
-      'favoriteCount': favoriteCount,
       'isTrashed': isTrashed,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
@@ -72,11 +82,14 @@ class SpillModel {
     return SpillModel(
       id: map['id'] as String,
       uid: map['uid'] as String,
-      content: map['content'] as String,
+      username: map['username'] as String? ?? "",
+      avatar: map['avatar'] as String? ?? "",
+      content: map['content'] as String? ?? "",
       parentId: map['parentId'] as String?,
-      likeCount: (map['likeCount'] as num?)?.toInt() ?? 0,
-      replyCount: (map['replyCount'] as num?)?.toInt() ?? 0,
-      favoriteCount: (map['favoriteCount'] as num?)?.toInt() ?? 0,
+      favorites: List<String>.from(map['favorites'] ?? []),
+      likes: List<String>.from(map['likes'] ?? []),
+      replies: List<String>.from(map['replies'] ?? []),
+
       isTrashed: (map['isTrashed'] as bool?) ?? false,
       createdAt: map['createdAt'] as Timestamp,
       updatedAt: map['updatedAt'] as Timestamp,

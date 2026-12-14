@@ -9,7 +9,7 @@ class AuthErrorView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
-      appBar: AppBar(title: Text('Authentication Error')),
+      appBar: AppBar(title: Text('Error')),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: SingleChildScrollView(
@@ -18,7 +18,7 @@ class AuthErrorView extends ConsumerWidget {
           ),
           child: Column(
             children: [
-              Text(err.toString()),
+              SelectableText(err.toString()),
               const SizedBox(height: 20),
               SelectableText(st.toString()),
             ],

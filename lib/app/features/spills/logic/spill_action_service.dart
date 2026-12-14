@@ -21,7 +21,7 @@ class SpillActionService extends SpillService {
     final spillId = spill.id;
     final spillRef = super.spillRef(spillId);
     final likeRef = super.likeRef(spillId: spillId, id: uid);
-    final replyRef = super.replyRef(spillId: spillId, id: uid);
+ //   final replyRef = super.replyRef(spillId: spillId, id: uid);
 
     final activityId = '${uid}_${spillId}_like';
     final activityRef = super.activityService.activityRef(
@@ -29,7 +29,7 @@ class SpillActionService extends SpillService {
       uid: uid,
     );
     return await firestore.runTransaction((transaction) async {
-      final replyDoc = await transaction.get(replyRef);
+      //final replyDoc = await transaction.get(replyRef);
       final activityDoc = await transaction.get(activityRef);
 
       final spillDoc = await transaction.get(spillRef);
@@ -40,10 +40,6 @@ class SpillActionService extends SpillService {
       final likeDoc = await transaction.get(likeRef);
       if (likeDoc.exists) {
         transaction.delete(likeRef);
-        transaction.update(spillRef, {"likeCount": FieldValue.increment(-1)});
-        if (replyDoc.exists) {
-          transaction.update(replyRef, {"likeCount": FieldValue.increment(-1)});
-        }
         if (activityDoc.exists && isNotOwner) {
           transaction.delete(activityRef);
         }
@@ -53,10 +49,6 @@ class SpillActionService extends SpillService {
         likeRef,
         SpillLikeModel(id: spillId, createdAt: Timestamp.now()).toMap(),
       );
-      transaction.update(spillRef, {"likeCount": FieldValue.increment(1)});
-      if (replyDoc.exists) {
-        transaction.update(replyRef, {"likeCount": FieldValue.increment(1)});
-      }
       if (!activityDoc.exists && isNotOwner) {
         final activity = ActivityModel(
           id: activityId,
@@ -98,6 +90,7 @@ class SpillActionService extends SpillService {
     final isNotOwner = spill.uid != uid;
 
     final spillRef = super.spillRef(spillId);
+    final userFavRef = super.userFavoriteRef(spillId: spillId, uid: uid);
     final favRef = super.favoriteRef(spillId: spillId, uid: uid);
     final activityId = '${uid}_${spillId}_favorite';
     final activityRef = super.activityService.activityRef(
@@ -105,28 +98,41 @@ class SpillActionService extends SpillService {
       uid: uid,
     );
     return await firestore.runTransaction((transaction) async {
+      // 1. READS FIRST
       final spillDoc = await transaction.get(spillRef);
-      final activityDoc = await transaction.get(activityRef);
-      if (!spillDoc.exists) {
-        return .notFound;
-      }
-
+      final userFavDoc = await transaction.get(userFavRef);
       final favDoc = await transaction.get(favRef);
-      if (favDoc.exists) {
+      final activityDoc = await transaction.get(activityRef);
+
+      if (!spillDoc.exists) return .notFound;
+
+      // 2. CHECK STATE
+      final isFavorited = userFavDoc.exists || favDoc.exists;
+
+      // 3. WRITES
+      if (isFavorited) {
+        transaction.delete(userFavRef);
         transaction.delete(favRef);
-        transaction.update(spillRef, {
-          "favoriteCount": FieldValue.increment(-1),
-        });
+
         if (activityDoc.exists && isNotOwner) {
           transaction.delete(activityRef);
         }
+
         return .success;
       }
+
+      final timestamp = Timestamp.now();
+
+      transaction.set(
+        userFavRef,
+        SpillFavoriteModel(id: spillId, createdAt: timestamp).toMap(),
+      );
+
       transaction.set(
         favRef,
-        SpillFavoriteModel(id: spillId, createdAt: Timestamp.now()).toMap(),
+        SpillFavoriteModel(id: uid, createdAt: timestamp).toMap(),
       );
-      transaction.update(spillRef, {"favoriteCount": FieldValue.increment(1)});
+
       if (!activityDoc.exists && isNotOwner) {
         final activity = ActivityModel(
           id: activityId,
@@ -135,10 +141,12 @@ class SpillActionService extends SpillService {
           targetId: spillId,
           uid: uid,
           isRead: false,
-          createdAt: Timestamp.now(),
+          createdAt: timestamp,
         );
+
         transaction.set(activityRef, activity);
       }
+
       return .success;
     });
   }

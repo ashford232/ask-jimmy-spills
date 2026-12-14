@@ -29,7 +29,7 @@ class SpillService {
     return firestore.collection("users").doc(uid);
   }
 
-  DocumentReference favoriteRef({
+  DocumentReference userFavoriteRef({
     required String uid,
     required String spillId,
   }) {
@@ -38,6 +38,16 @@ class SpillService {
         .doc(uid)
         .collection('favorites')
         .doc(spillId);
+  }
+  DocumentReference favoriteRef({
+    required String uid,
+    required String spillId,
+  }) {
+    return firestore
+        .collection("spills")
+        .doc(spillId)
+        .collection('favorites')
+        .doc(uid);
   }
 
   DocumentReference replyRef({required String spillId, required String id}) {
@@ -65,7 +75,6 @@ class SpillService {
         .collection("users")
         .doc(userId)
         .collection("algorithm")
-        
         .doc(userId);
   }
 
@@ -133,10 +142,7 @@ class SpillService {
         transaction.set(replySpillRef, newReply.toMap());
         transaction.set(reply, replyReference.toMap());
 
-        transaction.update(parentRef, {
-          'replyCount': FieldValue.increment(1),
-          'updatedAt': now,
-        });
+        transaction.update(parentRef, {'updatedAt': now});
         if (!activityDoc.exists && isNotOwner) {
           final activity = ActivityModel(
             id: activityId,
@@ -380,6 +386,7 @@ class SpillService {
     DocumentSnapshot<Map<String, dynamic>>? lastDoc,
   }) async {
     final userDoc = await userRef(userId).get();
+
     if (!userDoc.exists) {
       return SpillPaginatedResult(items: []);
     }
@@ -397,10 +404,28 @@ class SpillService {
 
     final snapshots = await query.get();
 
+    final items = await Future.wait(
+      snapshots.docs.map((doc) async {
+        final spill = SpillModel.fromMap(doc.data());
+
+        final spillRef = firestore.collection("spills").doc(spill.id);
+
+        final results = await Future.wait([
+          spillRef.collection("likes").get(),
+          spillRef.collection("favorites").get(),
+          spillRef.collection("replies").get(),
+        ]);
+
+        return spill.copyWith(
+          likes: results[0].docs.map((doc) => doc.id).toList(),
+          favorites: results[1].docs.map((doc) => doc.id).toList(),
+          replies: results[2].docs.map((doc) => doc.id).toList(),
+        );
+      }),
+    );
+
     return SpillPaginatedResult(
-      items: snapshots.docs
-          .map((doc) => SpillModel.fromMap(doc.data()))
-          .toList(),
+      items: items,
       lastDoc: snapshots.docs.isEmpty ? null : snapshots.docs.last,
     );
   }
@@ -412,6 +437,7 @@ class SpillService {
     DocumentSnapshot<Map<String, dynamic>>? lastDoc,
   }) async {
     final userDoc = await userRef(userId).get();
+
     if (!userDoc.exists) {
       return SpillPaginatedResult(items: []);
     }
@@ -419,7 +445,7 @@ class SpillService {
     var query = firestore
         .collection("spills")
         .where("uid", isEqualTo: userId)
-        .where("parentId", isNotEqualTo: null)
+        .where("parentId", isNull: false)
         .orderBy("parentId")
         .orderBy("createdAt", descending: true)
         .limit(limit);
@@ -430,10 +456,28 @@ class SpillService {
 
     final snapshots = await query.get();
 
+    final items = await Future.wait(
+      snapshots.docs.map((doc) async {
+        final spill = SpillModel.fromMap(doc.data());
+
+        final spillRef = firestore.collection("spills").doc(spill.id);
+
+        final results = await Future.wait([
+          spillRef.collection("likes").get(),
+          spillRef.collection("favorites").get(),
+          spillRef.collection("replies").get(),
+        ]);
+
+        return spill.copyWith(
+          likes: results[0].docs.map((doc) => doc.id).toList(),
+          favorites: results[1].docs.map((doc) => doc.id).toList(),
+          replies: results[2].docs.map((doc) => doc.id).toList(),
+        );
+      }),
+    );
+
     return SpillPaginatedResult(
-      items: snapshots.docs
-          .map((doc) => SpillModel.fromMap(doc.data()))
-          .toList(),
+      items: items,
       lastDoc: snapshots.docs.isEmpty ? null : snapshots.docs.last,
     );
   }
