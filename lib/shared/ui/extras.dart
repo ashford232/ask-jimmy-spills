@@ -82,10 +82,12 @@ Widget appIconButton({
   double? size,
   FontWeight? fontWeight,
   required IconData icon,
+  ValueKey? key
 }) {
   final context = router.navigatorKey.currentContext;
   if (context == null) {
     return CupertinoButton(
+      key: key,
       padding: EdgeInsets.zero,
 
       onPressed: onPressed,

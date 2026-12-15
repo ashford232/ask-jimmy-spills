@@ -1,4 +1,6 @@
+// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
+
 class UserModel {
   final String uid;
   final String name;
@@ -54,7 +56,40 @@ class UserModel {
 
   String toJson() => json.encode(toMap());
 
-  factory UserModel.fromJson(String source) => UserModel.fromMap(json.decode(source) as Map<String, dynamic>);
+  factory UserModel.fromJson(String source) =>
+      UserModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
-  UserModel({required this.uid, required this.name, required this.email, required this.phone, required this.avatar, required this.createdAt, required this.updatedAt});
+  UserModel({
+    required this.uid,
+    required this.name,
+    required this.email,
+    required this.phone,
+    required this.avatar,
+    required this.createdAt,
+    required this.updatedAt,
+  });
+
+  @override
+  bool operator ==(covariant UserModel other) {
+    if (identical(this, other)) return true;
+
+    return other.uid == uid &&
+        other.name == name &&
+        other.email == email &&
+        other.phone == phone &&
+        other.avatar == avatar &&
+        other.createdAt == createdAt &&
+        other.updatedAt == updatedAt;
+  }
+
+  @override
+  int get hashCode {
+    return uid.hashCode ^
+        name.hashCode ^
+        email.hashCode ^
+        phone.hashCode ^
+        avatar.hashCode ^
+        createdAt.hashCode ^
+        updatedAt.hashCode;
+  }
 }
