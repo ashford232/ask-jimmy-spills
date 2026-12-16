@@ -1,7 +1,5 @@
 import 'package:ask_jimmy/app/auth/logic/user_model.dart';
-import 'package:ask_jimmy/app/features/activity/views/activity.dart';
 import 'package:ask_jimmy/app/features/draft/views/draft.dart';
-import 'package:ask_jimmy/app/features/explore/views/explore.dart';
 import 'package:ask_jimmy/app/features/profile/views/profile.dart';
 import 'package:ask_jimmy/app/features/library/views/library.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +19,7 @@ class _HomeState extends ConsumerState<Home> {
 
   List<Widget> _items() {
     final u = widget.user;
-    return [Explore(), Library(), Draft(), Activity(), Profile(user: u)];
+    return [Draft(), Library(), Profile(user: u)];
   }
 
   @override
@@ -66,8 +64,8 @@ class _HomeState extends ConsumerState<Home> {
                   children: [
                     _navItem(
                       index: 0,
-                      icon: HugeIconsStroke.search01,
-                      selectedIcon: HugeIconsSolid.search01,
+                      icon: HugeIconsStroke.edit01,
+                      selectedIcon: HugeIconsSolid.edit01,
                       colors: colors,
                     ),
                     _navItem(
@@ -76,20 +74,9 @@ class _HomeState extends ConsumerState<Home> {
                       selectedIcon: HugeIconsSolid.library,
                       colors: colors,
                     ),
+
                     _navItem(
                       index: 2,
-                      icon: HugeIconsStroke.edit01,
-                      selectedIcon: HugeIconsSolid.edit01,
-                      colors: colors,
-                    ),
-                    _navItem(
-                      index: 3,
-                      icon: HugeIconsStroke.notification01,
-                      selectedIcon: HugeIconsSolid.notification01,
-                      colors: colors,
-                    ),
-                    _navItem(
-                      index: 4,
                       icon: HugeIconsStroke.user,
                       selectedIcon: HugeIconsSolid.user03,
                       colors: colors,

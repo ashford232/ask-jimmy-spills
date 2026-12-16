@@ -84,12 +84,12 @@ class _AuthState extends ConsumerState<Auth> {
     return Column(
       children: [
         Text(
-          'Spill',
-          style: TextStyle(fontSize: 40, fontWeight: FontWeight.bold),
+          'Daybook',
+          style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
         ),
         Text(
-          'Ask it. Spill it. Get answers',
-          style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600),
+          'For all that remains unwritten',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w400),
         ),
       ],
     );
@@ -145,7 +145,7 @@ class _AuthState extends ConsumerState<Auth> {
         ),
         child: SizedBox.expand(
           child: Image.asset(
-            "assets/images/spill.png",
+            "assets/images/delphine.png",
             fit: BoxFit.cover,
             gaplessPlayback: true,
           ),
