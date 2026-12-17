@@ -36,6 +36,10 @@ class AuthService {
           phone: userCred.user?.phoneNumber ?? "",
           createdAt: Timestamp.now().toDate(),
           updatedAt: Timestamp.now().toDate(),
+          bio: '',
+          status: AccountStatus.active,
+          verificationStatus: .unverified,
+          gender: null,
         ),
       );
 

@@ -1,4 +1,4 @@
-import 'package:ask_jimmy/app/data/database/app_database.dart';
+import 'package:ask_jimmy/core/data/database/app_database.dart';
 import 'package:drift/drift.dart';
 
 class ChaptersOperations {

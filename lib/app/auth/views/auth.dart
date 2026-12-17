@@ -1,6 +1,7 @@
 import 'package:ask_jimmy/app/auth/logic/auth_providers.dart';
 import 'package:ask_jimmy/app/auth/logic/auth_service.dart';
 import 'package:ask_jimmy/shared/ui/ui.dart';
+import 'package:ask_jimmy/theme/app_fonts.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -85,7 +86,11 @@ class _AuthState extends ConsumerState<Auth> {
       children: [
         Text(
           'Daybook',
-          style: TextStyle(fontSize: 30, fontWeight: FontWeight.w900),
+          style: TextStyle(
+            fontSize: 40,
+            fontWeight: FontWeight.w900,
+            fontFamily: AppFonts.baumans,
+          ),
         ),
         Text(
           'For all that remains unwritten',

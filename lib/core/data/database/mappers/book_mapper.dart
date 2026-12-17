@@ -1,5 +1,5 @@
-import 'package:ask_jimmy/app/data/database/app_database.dart';
-import 'package:ask_jimmy/app/data/models/book_model.dart';
+import 'package:ask_jimmy/core/data/database/app_database.dart';
+import 'package:ask_jimmy/app/features/books/logic/models/book_model.dart';
 import 'package:drift/drift.dart';
 
 extension BookModelMapper on BookModel {

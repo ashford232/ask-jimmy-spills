@@ -95,7 +95,7 @@ class AppThemes {
   static ThemeData _build(ColorScheme scheme) {
     return ThemeData(
       useMaterial3: true,
-      fontFamily: AppFonts.atkinsonHyperlegibleNext,
+      fontFamily: AppFonts.material,
       brightness: scheme.brightness,
       colorScheme: scheme,
 

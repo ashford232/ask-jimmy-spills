@@ -3,6 +3,8 @@ import 'package:ask_jimmy/firebase_options.dart';
 import 'package:ask_jimmy/theme/app_themes.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_quill/flutter_quill.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lite_router/lite_router.dart';
 
@@ -26,6 +28,12 @@ class MyApp extends StatelessWidget {
       darkTheme: AppThemes.dark,
       themeMode: ThemeMode.system,
       home: const AuthWrapper(),
+      localizationsDelegates: const [
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+        FlutterQuillLocalizations.delegate,
+      ],
     );
   }
 }

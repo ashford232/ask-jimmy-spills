@@ -22,3 +22,4 @@ Color userColor(String id) {
 
   return _userColors[hash % _userColors.length];
 }
+

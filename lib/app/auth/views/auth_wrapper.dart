@@ -20,7 +20,7 @@ class AuthWrapper extends ConsumerWidget {
         return AppWrapper();
       },
       error: (err, st) => AuthErrorView(err: err, st: st),
-      loading: () => UI.loader.loader(),
+      loading: () => Scaffold(body: UI.loader.loader()),
     );
   }
 }

@@ -1,5 +1,5 @@
-import 'package:ask_jimmy/app/data/database/tables/books.dart';
-import 'package:ask_jimmy/app/data/database/tables/chapters.dart';
+import 'package:ask_jimmy/core/data/database/tables/books.dart';
+import 'package:ask_jimmy/core/data/database/tables/chapters.dart';
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 

@@ -1,9 +1,9 @@
-import 'package:ask_jimmy/app/data/database/app_database.dart';
+import 'package:ask_jimmy/core/data/database/app_database.dart';
 
 class BooksOperations {
   final AppDatabase db;
 
-  BooksOperations({required this.db});
+  BooksOperations({required this.db} );
 
   Future<int> createBook(BooksCompanion book) {
     return db.into(db.books).insert(book);

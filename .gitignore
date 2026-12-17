@@ -32,6 +32,9 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+/lib/secret/
+/lib/core/secret/
+/lib/core/secret/secret.dart
 
 # Symbolication related
 app.*.symbols

@@ -1,4 +1,3 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
 class UserModel {
@@ -7,8 +6,28 @@ class UserModel {
   final String email;
   final String phone;
   final String avatar;
+
+  final String bio;
+  final Gender? gender;
+  final AccountStatus status;
+  final VerificationStatus verificationStatus;
+
   final DateTime createdAt;
   final DateTime updatedAt;
+
+  const UserModel({
+    required this.uid,
+    required this.name,
+    required this.email,
+    required this.phone,
+    required this.avatar,
+    required this.bio,
+    required this.gender,
+    required this.status,
+    required this.verificationStatus,
+    required this.createdAt,
+    required this.updatedAt,
+  });
 
   UserModel copyWith({
     String? uid,
@@ -16,6 +35,10 @@ class UserModel {
     String? email,
     String? phone,
     String? avatar,
+    String? bio,
+    Gender? gender,
+    AccountStatus? status,
+    VerificationStatus? verificationStatus,
     DateTime? createdAt,
     DateTime? updatedAt,
   }) {
@@ -25,18 +48,26 @@ class UserModel {
       email: email ?? this.email,
       phone: phone ?? this.phone,
       avatar: avatar ?? this.avatar,
+      bio: bio ?? this.bio,
+      gender: gender ?? this.gender,
+      status: status ?? this.status,
+      verificationStatus: verificationStatus ?? this.verificationStatus,
       createdAt: createdAt ?? this.createdAt,
       updatedAt: updatedAt ?? this.updatedAt,
     );
   }
 
   Map<String, dynamic> toMap() {
-    return <String, dynamic>{
+    return {
       'uid': uid,
       'name': name,
       'email': email,
       'phone': phone,
       'avatar': avatar,
+      'bio': bio,
+      'gender': gender?.name,
+      'status': status.name,
+      'verificationStatus': verificationStatus.name,
       'createdAt': createdAt.millisecondsSinceEpoch,
       'updatedAt': updatedAt.millisecondsSinceEpoch,
     };
@@ -49,6 +80,14 @@ class UserModel {
       email: map['email'] as String,
       phone: map['phone'] as String,
       avatar: map['avatar'] as String,
+      bio: map['bio'] as String? ?? '',
+      gender: map['gender'] == null
+          ? null
+          : Gender.values.byName(map['gender']),
+      status: AccountStatus.values.byName(map['status'] ?? 'active'),
+      verificationStatus: VerificationStatus.values.byName(
+        map['verificationStatus'] ?? 'unverified',
+      ),
       createdAt: DateTime.fromMillisecondsSinceEpoch(map['createdAt'] as int),
       updatedAt: DateTime.fromMillisecondsSinceEpoch(map['updatedAt'] as int),
     );
@@ -59,37 +98,42 @@ class UserModel {
   factory UserModel.fromJson(String source) =>
       UserModel.fromMap(json.decode(source) as Map<String, dynamic>);
 
-  UserModel({
-    required this.uid,
-    required this.name,
-    required this.email,
-    required this.phone,
-    required this.avatar,
-    required this.createdAt,
-    required this.updatedAt,
-  });
-
   @override
-  bool operator ==(covariant UserModel other) {
+  bool operator ==(Object other) {
     if (identical(this, other)) return true;
 
-    return other.uid == uid &&
+    return other is UserModel &&
+        other.uid == uid &&
         other.name == name &&
         other.email == email &&
         other.phone == phone &&
         other.avatar == avatar &&
+        other.bio == bio &&
+        other.gender == gender &&
+        other.status == status &&
+        other.verificationStatus == verificationStatus &&
         other.createdAt == createdAt &&
         other.updatedAt == updatedAt;
   }
 
   @override
-  int get hashCode {
-    return uid.hashCode ^
-        name.hashCode ^
-        email.hashCode ^
-        phone.hashCode ^
-        avatar.hashCode ^
-        createdAt.hashCode ^
-        updatedAt.hashCode;
-  }
+  int get hashCode => Object.hash(
+    uid,
+    name,
+    email,
+    phone,
+    avatar,
+    bio,
+    gender,
+    status,
+    verificationStatus,
+    createdAt,
+    updatedAt,
+  );
 }
+
+enum Gender { male, female }
+
+enum AccountStatus { active, suspended, deactivated }
+
+enum VerificationStatus { unverified, pending, verified, rejected }
